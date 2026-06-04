@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "routes": [
+    { "src": "/api/(.*)", "status": 404, "dest": "/api-not-available-on-vercel" },
+    { "src": "/(.*)", "dest": "/public/$1" }
+  ]
+}

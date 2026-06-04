@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trench Chimps | The Treehouse Architect & Control Center</title>
+  <meta name="description" content="Manage, configure, and automate the Trench Chimps Discord server creation, copy templates, and Web3 token-gating.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Hero Banner Header -->
+    <header class="app-header" id="appHeader" style="background-image: linear-gradient(rgba(18, 25, 20, 0.85), rgba(18, 25, 20, 0.95)), url('assets/treehouse_banner.png');">
+      <div class="header-overlay"></div>
+      <div class="header-content">
+        <div class="logo-area">
+          <img src="assets/trench_chimp_logo.png" alt="Trench Chimps Logo" class="chimp-logo" id="chimpLogo">
+          <div>
+            <h1>THE TREEHOUSE</h1>
+            <p class="tagline">Trench Chimps Discord Architect & Command Center</p>
+          </div>
+        </div>
+        <div class="asset-uploads">
+          <span class="status-indicator-tag offline" id="syncStatus">📴 Offline Preview</span>
+          <label class="btn btn-secondary upload-btn">
+            📷 Upload Logo
+            <input type="file" id="logoUploadInput" accept="image/*" style="display: none;">
+          </label>
+          <label class="btn btn-secondary upload-btn">
+            🖼️ Upload Banner
+            <input type="file" id="bannerUploadInput" accept="image/*" style="display: none;">
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="app-nav">
+      <button class="nav-tab active" data-tab="setup" id="tab-setup">🚀 Setup Wizard & Builder</button>
+      <button class="nav-tab" data-tab="architect" id="tab-architect">🗺️ Server Architect</button>
+      <button class="nav-tab" data-tab="gating" id="tab-gating">🔑 Token Gating Setup</button>
+      <button class="nav-tab" data-tab="templates" id="tab-templates">📝 Copy Templates</button>
+      <button class="nav-tab" data-tab="portal" id="tab-portal">🥥 Web3 Verification Portal</button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      
+      <!-- TAB 1: SETUP WIZARD & BUILDER -->
+      <section id="content-setup" class="tab-content active">
+        <div class="grid-2col">
+          <div class="card">
+            <h2>⚙️ Step-by-Step Server Preparation</h2>
+            
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-detail">
+                <h3>Enable Discord Community Settings</h3>
+                <p>Discord does not support enabling "Community Server" status via API. You must turn it on manually before running the script so that all channels can be set up correctly:</p>
+                <ol>
+                  <li>Right-click your Discord server and go to <strong>Server Settings</strong>.</li>
+                  <li>Scroll to the <strong>Community</strong> section and click <strong>Enable Community</strong>.</li>
+                  <li>Click <strong>Get Started</strong> and follow the onboarding flow. Make sure to designate a rules channel and set security rules.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-detail">
+                <h3>Register Discord Bot & Set Permissions</h3>
+                <p>To automate role and channel creation, create a Bot on the Discord portal:</p>
+                <ol>
+                  <li>Go to the <a href="https://discord.com/developers/applications" target="_blank">Discord Developer Portal</a>.</li>
+                  <li>Click <strong>New Application</strong> and name it (e.g. <code>Trench Bot</code>).</li>
+                  <li>Select the <strong>Bot</strong> tab, scroll down and enable the <strong>Server Members Intent</strong> and <strong>Message Content Intent</strong>.</li>
+                  <li>Under Bot Token, click <strong>Reset Token</strong> and copy the token. Save it for the builder form!</li>
+                  <li>Go to <strong>OAuth2</strong> -> <strong>URL Generator</strong>. Select <code>bot</code> scope. Under bot permissions, select:
+                    <ul>
+                      <li><code>Manage Roles</code></li>
+                      <li><code>Manage Channels</code></li>
+                      <li><code>Send Messages</code></li>
+                    </ul>
+                  </li>
+                  <li>Copy the generated URL and open it in a browser to invite the bot to your server.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>🚀 Launch Discord Server Builder</h2>
+            <p class="description">Enter your bot credentials below to connect to your Discord server and deploy the roles, channels, and permission rules specified in the Server Architect tab.</p>
+            
+            <form id="builderForm" class="builder-form">
+              <div class="form-group">
+                <label for="botToken">Discord Bot Token</label>
+                <input type="password" id="botToken" placeholder="MTIzNDU2Nzg5MDEyMzQ1Njc4..." required autocomplete="off">
+                <small>This token stays secure and is only used to connect to the Discord API.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="guildId">Discord Server ID (Guild ID)</label>
+                <input type="text" id="guildId" placeholder="1507761999017148497" required autocomplete="off">
+                <small>Right-click your server icon in Discord and choose "Copy Server ID" (Developer Mode must be enabled in Discord App -> Advanced settings).</small>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-large" id="buildButton">🛠️ Build Server Layout Now</button>
+            </form>
+
+            <div class="console-box mt-20">
+              <div class="console-header">
+                <span>🤖 Builder Logs</span>
+                <span class="pulse-indicator inactive" id="consolePulse"></span>
+              </div>
+              <pre class="console-log" id="consoleLog">Logs will print here once the build process starts...</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SERVER ARCHITECT -->
+      <section id="content-architect" class="tab-content">
+        <div class="grid-architect">
+          
+          <!-- Role Manager -->
+          <div class="card font-small">
+            <h2>🎭 Roles Configurator</h2>
+            <p class="description">Manage user roles and priority levels. The builder script creates these roles in the order shown (highest hierarchy at the top).</p>
+            
+            <div id="rolesList" class="roles-list">
+              <!-- Dynamically populated -->
+            </div>
+            
+            <button class="btn btn-secondary mt-15 w-100" id="addRoleBtn">➕ Add Custom Role</button>
+          </div>
+
+          <!-- Channel & Category Architect -->
+          <div class="card">
+            <div class="card-header-actions">
+              <h2>🗂️ Categories & Channels Layout</h2>
+              <button class="btn btn-secondary btn-small" id="addCategoryBtn">➕ Add Category</button>
+            </div>
+            <p class="description">Review categories and channels. Click on any category or channel to adjust its specific topic and permission overrides.</p>
+            
+            <div id="categoriesList" class="categories-list">
+              <!-- Dynamically populated -->
+            </div>
+            
+            <div class="architect-actions mt-20">
+              <button class="btn btn-secondary" id="resetLayoutBtn">🔄 Reset to Defaults</button>
+              <button class="btn btn-primary" id="saveLayoutBtn">💾 Save Architect Changes</button>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- TAB 3: TOKEN GATING SETUP -->
+      <section id="content-gating" class="tab-content">
+        <div class="card">
+          <h2>🔑 Web3 Token Gating Guide (Collab.Land & Guild.xyz)</h2>
+          <p class="description">Once your Discord server layout is built, use these instructions to connect your smart contract to Discord. This locks the Holder channels (e.g. <code>#holder-chat</code> and <code>#alpha-lounge</code>) so only wallets verified to hold Trench Chimps NFTs can enter.</p>
+
+          <div class="grid-2col mt-20">
+            <!-- Collab.Land -->
+            <div class="gating-card">
+              <div class="gating-logo-area">
+                <span class="gating-logo c-land">C</span>
+                <h3>Option A: Collab.Land Integration</h3>
+              </div>
+              <p>Collab.Land is the pioneer of Discord token gating. Set it up as follows:</p>
+              <ol>
+                <li>Go to the <a href="https://collab.land/" target="_blank">Collab.Land Portal</a> and connect your project admin wallet.</li>
+                <li>Add the Collab.Land bot to your Discord server and place its role above your holders roles.</li>
+                <li>Go to the dashboard and configure a **Role Configuration**:
+                  <ul>
+                    <li><strong>Discord Role:</strong> <code>Trench Chimp (Holder)</code></li>
+                    <li><strong>Network:</strong> <code>Ethereum Mainnet</code></li>
+                    <li><strong>Contract Type:</strong> <code>ERC721</code></li>
+                    <li><strong>Contract Address:</strong> <code class="highlight">0x0F0c3547DE37604F18c6504a520D841288B77c5e</code> (Trench Chimps Smart Contract)</li>
+                    <li><strong>Token Balance:</strong> Minimum <code>1</code>, Maximum <code>-</code></li>
+                  </ul>
+                </li>
+                <li>Add a second config for Whales:
+                  <ul>
+                    <li><strong>Discord Role:</strong> <code>Elite Chimp (Whale)</code></li>
+                    <li><strong>Token Balance:</strong> Minimum <code>5</code></li>
+                  </ul>
+                </li>
+                <li>Run <code>/setup</code> inside Discord in the <code>#holder-verify</code> channel. Collab.Land will post an interactive verification button.</li>
+              </ol>
+            </div>
+
+            <!-- Guild.xyz -->
+            <div class="gating-card">
+              <div class="gating-logo-area">
+                <span class="gating-logo guild-xyz">G</span>
+                <h3>Option B: Guild.xyz (Recommended)</h3>
+              </div>
+              <p>Guild.xyz is the modern, gasless, and highly visual standard for token-gating. It allows managing roles and gating seamlessly:</p>
+              <ol>
+                <li>Go to <a href="https://guild.xyz/" target="_blank">Guild.xyz</a> and click <strong>Create Guild</strong>.</li>
+                <li>Select **Discord** and authorize the Guild Bot to join your server. Make sure the Guild Bot role is high in the server role list.</li>
+                <li>Click **Add Requirement** on your newly imported server.</li>
+                <li>Select **NFT** -> search/enter the Trench Chimps contract address:
+                  <div class="contract-box mt-10">
+                    <input type="text" value="0x0F0c3547DE37604F18c6504a520D841288B77c5e" readonly>
+                  </div>
+                </li>
+                <li>Configure the rewards:
+                  <ul>
+                    <li>Select role <code>Trench Chimp (Holder)</code> -> set amount `1`.</li>
+                    <li>Select role <code>Elite Chimp (Whale)</code> -> set amount `5`.</li>
+                  </ul>
+                </li>
+                <li>Guild.xyz will generate a beautiful custom landing page for your holders and place an interactive verification embed in your <code>#holder-verify</code> channel automatically!</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Token Gating Workflow Diagram -->
+          <div class="diagram-section mt-30">
+            <h3>⚙️ Verification Architecture & Workflow</h3>
+            <div class="verification-workflow">
+              <div class="wf-step">
+                <div class="wf-icon">🐒</div>
+                <h4>Holder Joins Discord</h4>
+                <p>Member enters, sees only rules & <code>#holder-verify</code></p>
+              </div>
+              <div class="wf-arrow">➡️</div>
+              <div class="wf-step">
+                <div class="wf-icon">🔌</div>
+                <h4>Connects Wallet</h4>
+                <p>Signs a gasless message confirming wallet ownership</p>
+              </div>
+              <div class="wf-arrow">➡️</div>
+              <div class="wf-step">
+                <div class="wf-icon">⛓️</div>
+                <h4>Smart Contract Check</h4>
+                <p>Bot queries Ethereum node to check NFT balance</p>
+              </div>
+              <div class="wf-arrow">➡️</div>
+              <div class="wf-step">
+                <div class="wf-icon">🥥</div>
+                <h4>Access Granted</h4>
+                <p>Role assigned; private <code>#holder-chat</code> is unlocked!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: COPY TEMPLATES -->
+      <section id="content-templates" class="tab-content">
+        <div class="grid-templates">
+          <!-- Template selector & Editor -->
+          <div class="card">
+            <h2>📝 Channel Copy Editor</h2>
+            <p class="description">Select a pre-configured markdown template, edit the text, and save changes. These messages are used for posting in official announcement and information channels.</p>
+            
+            <div class="form-group">
+              <label for="templateSelector">Select Copy Template</label>
+              <select id="templateSelector" class="form-control">
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+
+            <div class="form-group mt-15">
+              <label for="templateText">Markdown Source</label>
+              <textarea id="templateText" class="form-control markdown-editor" rows="18" placeholder="Select a template above..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" id="saveTemplateBtn">💾 Save Template File</button>
+          </div>
+
+          <!-- Live Preview -->
+          <div class="card">
+            <h2>👁️ Live Render Preview</h2>
+            <p class="description">This shows what the copy will look like inside a formatted Discord post or markdown document.</p>
+            
+            <div class="markdown-preview" id="markdownPreview">
+              <!-- Rendered markdown -->
+              <p style="color: #a0a0a0; font-style: italic;">Select a template on the left to preview...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: WEB3 PORTAL MOCKUP -->
+      <section id="content-portal" class="tab-content">
+        <div class="grid-2col">
+          <!-- Web3 Wallet Connector -->
+          <div class="card glass-card">
+            <div class="card-brand">
+              <img src="assets/trench_chimp_logo.png" alt="Trench Chimp">
+              <div>
+                <h3>THE TREEHOUSE PORTAL</h3>
+                <span class="glow-tag">verified gate</span>
+              </div>
+            </div>
+            
+            <div id="walletStateDisconnected" class="wallet-portal-state active">
+              <p class="portal-info">Verify ownership of your **Trench Chimps NFT** to unlock private Discord channels, alpha lounges, and commander roles.</p>
+              <button class="btn btn-primary btn-large w-100 mt-20" id="connectWalletBtn">🔌 Connect Wallet</button>
+            </div>
+
+            <div id="walletStateConnected" class="wallet-portal-state">
+              <div class="connected-badge">
+                <span class="pulse-indicator active"></span>
+                <span id="walletAddressDisplay">0x71C...39A7</span>
+              </div>
+
+              <div class="form-group mt-20">
+                <label>Select Simulated Wallet Balance:</label>
+                <div class="balance-selectors">
+                  <button class="balance-btn active" data-balance="0">
+                    <strong>0 Chimps</strong>
+                    <span>Non-holder</span>
+                  </button>
+                  <button class="balance-btn" data-balance="1">
+                    <strong>1 Chimp</strong>
+                    <span>Holder Role</span>
+                  </button>
+                  <button class="balance-btn" data-balance="7">
+                    <strong>7 Chimps</strong>
+                    <span>Whale Role</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="verify-status-box mt-20" id="verifyStatusBox">
+                <!-- Populated dynamically based on balance -->
+              </div>
+              
+              <button class="btn btn-secondary mt-20 w-100" id="disconnectWalletBtn">Disconnect Wallet</button>
+            </div>
+          </div>
+
+          <!-- Simulated Discord Feed -->
+          <div class="card discord-preview-card">
+            <div class="discord-header">
+              <span class="discord-server-name">🌴 Trench Chimps | The Treehouse</span>
+              <span class="discord-online-count">🟢 4,281 Members</span>
+            </div>
+            
+            <div class="discord-body">
+              <!-- Channel Sidebar -->
+              <div class="discord-sidebar">
+                
+                <!-- Category 1 -->
+                <div class="discord-category">📌 INFORMATION</div>
+                <div class="discord-channel active"># rules-and-safety</div>
+                <div class="discord-channel"># announcements</div>
+                <div class="discord-channel"># official-links</div>
+                <div class="discord-channel"># sneak-peeks</div>
+                <div class="discord-channel"># faq</div>
+
+                <!-- Category 2 -->
+                <div class="discord-category">🚪 ENTRY WAY</div>
+                <div class="discord-channel"># verify-here</div>
+                <div class="discord-channel"># holder-verify</div>
+
+                <!-- Category 3 (Always open for Verified Humans) -->
+                <div class="discord-category-group" id="discordCatLounge">
+                  <div class="discord-category">💬 TRENCH LOUNGE</div>
+                  <div class="discord-channel"># general-chat</div>
+                  <div class="discord-channel"># hype-and-memes</div>
+                  <div class="discord-channel"># bot-commands</div>
+                </div>
+
+                <!-- Category 4 (Locked - visible only to holders) -->
+                <div class="discord-category-group locked" id="discordCatHolders">
+                  <div class="discord-category">🍌 THE TRENCHES <span class="lock-icon">🔒</span></div>
+                  <div class="discord-channel"># coconut-holder-chat</div>
+                  <div class="discord-channel" id="discordChannelAlpha"># alpha-lounge <span class="lock-icon" id="alphaLockIcon">🔒</span></div>
+                  <div class="discord-channel"># feedback-ideas</div>
+                </div>
+
+              </div>
+
+              <!-- Channel Feed View -->
+              <div class="discord-feed">
+                <div class="feed-header">
+                  <span class="hashtag">#</span>
+                  <span class="channel-title" id="discordActiveChannelName">rules-and-safety</span>
+                </div>
+                
+                <div class="feed-messages" id="discordFeedMessages">
+                  <!-- Dynamically changing chat messages -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer-bar">
+      <p>&copy; 2026 Trench Chimps. Engineered by NXT Wave. Empowered by Antigravity IDE.</p>
+    </footer>
+
+  </div>
+
+  <!-- Role Edit Modal -->
+  <div class="modal" id="roleModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Role</h3>
+        <button class="close-modal" id="closeRoleModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="roleEditForm">
+          <input type="hidden" id="editRoleIndex">
+          <div class="form-group">
+            <label for="editRoleName">Role Name</label>
+            <input type="text" id="editRoleName" required>
+          </div>
+          <div class="form-group">
+            <label for="editRoleColor">Role Color</label>
+            <input type="color" id="editRoleColor" required>
+          </div>
+          <div class="form-group">
+            <label for="editRoleHoist" class="checkbox-label">
+              <input type="checkbox" id="editRoleHoist"> Display role members separately from online members (Hoist)
+            </label>
+          </div>
+          <div class="form-group">
+            <label for="editRoleMentionable" class="checkbox-label">
+              <input type="checkbox" id="editRoleMentionable"> Allow anyone to @mention this role
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary mt-15 w-100">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Channel Edit Modal -->
+  <div class="modal" id="channelModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Channel</h3>
+        <button class="close-modal" id="closeChannelModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="channelEditForm">
+          <input type="hidden" id="editCatIndex">
+          <input type="hidden" id="editChanIndex">
+          <div class="form-group">
+            <label for="editChanName">Channel Name</label>
+            <input type="text" id="editChanName" required>
+          </div>
+          <div class="form-group">
+            <label for="editChanTopic">Channel Topic</label>
+            <input type="text" id="editChanTopic">
+          </div>
+          <button type="submit" class="btn btn-primary mt-15 w-100">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple MD library replacement for demo purposes -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

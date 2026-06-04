@@ -1,0 +1,13 @@
+{
+  "name": "trench-chimps-discord-architect",
+  "version": "1.0.0",
+  "description": "Architect and automation dashboard for Trench Chimps Discord server setup and token gating",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "private": true
+}

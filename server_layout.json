@@ -1,0 +1,248 @@
+{
+  "server_name": "Trench Chimps | NXT Wave",
+  "theme": "Jungle & Military Trench",
+  "roles": [
+    {
+      "name": "NXT Wave (Founder)",
+      "color": "#FF4500",
+      "hoist": true,
+      "mentionable": true,
+      "permissions": ["ADMINISTRATOR"],
+      "description": "Project founders and creators."
+    },
+    {
+      "name": "Chimp Commander (Mod)",
+      "color": "#FFD700",
+      "hoist": true,
+      "mentionable": true,
+      "permissions": ["MANAGE_MESSAGES", "MUTE_MEMBERS", "KICK_MEMBERS", "BAN_MEMBERS", "VIEW_AUDIT_LOG"],
+      "description": "Community moderators."
+    },
+    {
+      "name": "Collab Manager",
+      "color": "#9370DB",
+      "hoist": true,
+      "mentionable": false,
+      "permissions": ["MANAGE_MESSAGES"],
+      "description": "Handles collaborations and whitelist giveaways."
+    },
+    {
+      "name": "Trench Bot",
+      "color": "#708090",
+      "hoist": false,
+      "mentionable": false,
+      "permissions": ["MANAGE_CHANNELS", "MANAGE_ROLES", "SEND_MESSAGES"],
+      "description": "Integration and security bots."
+    },
+    {
+      "name": "Elite Chimp (Whale)",
+      "color": "#00FFFF",
+      "hoist": true,
+      "mentionable": false,
+      "permissions": ["SEND_MESSAGES", "EMBED_LINKS", "ATTACH_FILES"],
+      "description": "Verified holders of 5+ Trench Chimps NFTs."
+    },
+    {
+      "name": "Trench Chimp (Holder)",
+      "color": "#32CD32",
+      "hoist": true,
+      "mentionable": false,
+      "permissions": ["SEND_MESSAGES", "EMBED_LINKS", "ATTACH_FILES"],
+      "description": "Verified holders of Trench Chimps NFT."
+    },
+    {
+      "name": "Allowlisted Chimp",
+      "color": "#FF69B4",
+      "hoist": true,
+      "mentionable": false,
+      "permissions": ["SEND_MESSAGES"],
+      "description": "Pre-mint OG status members."
+    },
+    {
+      "name": "Verified Human",
+      "color": "#FFFFFF",
+      "hoist": false,
+      "mentionable": false,
+      "permissions": ["SEND_MESSAGES"],
+      "description": "Users who completed Captcha verification. Link sharing is disabled by default."
+    }
+  ],
+  "categories": [
+    {
+      "name": "📌 INFORMATION",
+      "permissions": {
+        "@everyone": {
+          "VIEW_CHANNEL": true,
+          "SEND_MESSAGES": false,
+          "ADD_REACTIONS": true
+        }
+      },
+      "channels": [
+        {
+          "name": "🚧┃rules-and-safety",
+          "type": "text",
+          "topic": "Official server rules and safety warnings."
+        },
+        {
+          "name": "📢┃announcements",
+          "type": "text",
+          "topic": "Important news regarding Trench Chimps."
+        },
+        {
+          "name": "🔗┃official-links",
+          "type": "text",
+          "topic": "The ONLY source of real links. Do not trust links anywhere else!"
+        },
+        {
+          "name": "🍌┃sneak-peeks",
+          "type": "text",
+          "topic": "Exclusive previews of the art and project features."
+        },
+        {
+          "name": "🙋┃faq",
+          "type": "text",
+          "topic": "Frequently asked questions about Trench Chimps."
+        }
+      ]
+    },
+    {
+      "name": "🚪 ENTRY WAY",
+      "channels": [
+        {
+          "name": "🔒┃verify-here",
+          "type": "text",
+          "topic": "Complete CAPTCHA verification to access the server.",
+          "permissions": {
+            "@everyone": {
+              "VIEW_CHANNEL": true,
+              "SEND_MESSAGES": false
+            },
+            "Verified Human": {
+              "VIEW_CHANNEL": false
+            }
+          }
+        },
+        {
+          "name": "🔑┃holder-verify",
+          "type": "text",
+          "topic": "Link your Ethereum wallet (MetaMask, WalletConnect, etc.) here to get your Holder roles.",
+          "permissions": {
+            "@everyone": {
+              "VIEW_CHANNEL": true,
+              "SEND_MESSAGES": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "💬 TRENCH LOUNGE",
+      "permissions": {
+        "@everyone": {
+          "VIEW_CHANNEL": false
+        },
+        "Verified Human": {
+          "VIEW_CHANNEL": true,
+          "SEND_MESSAGES": true,
+          "EMBED_LINKS": false,
+          "ATTACH_FILES": false,
+          "USE_EXTERNAL_EMOJIS": false
+        },
+        "Trench Chimp (Holder)": {
+          "VIEW_CHANNEL": true,
+          "SEND_MESSAGES": true,
+          "EMBED_LINKS": true,
+          "ATTACH_FILES": true,
+          "USE_EXTERNAL_EMOJIS": true
+        }
+      },
+      "channels": [
+        {
+          "name": "💬┃general-chat",
+          "type": "text",
+          "topic": "Main hub for the Trench Chimps community."
+        },
+        {
+          "name": "🔥┃hype-and-memes",
+          "type": "text",
+          "topic": "Share your best memes and support NXT Wave!"
+        },
+        {
+          "name": "🤖┃bot-commands",
+          "type": "text",
+          "topic": "Use bot commands here only.",
+          "permissions": {
+            "Verified Human": {
+              "SEND_MESSAGES": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🍌 THE TRENCHES (HOLDERS ONLY)",
+      "permissions": {
+        "@everyone": {
+          "VIEW_CHANNEL": false
+        },
+        "Trench Chimp (Holder)": {
+          "VIEW_CHANNEL": true,
+          "SEND_MESSAGES": true,
+          "EMBED_LINKS": true,
+          "ATTACH_FILES": true
+        },
+        "Elite Chimp (Whale)": {
+          "VIEW_CHANNEL": true,
+          "SEND_MESSAGES": true,
+          "EMBED_LINKS": true,
+          "ATTACH_FILES": true
+        }
+      },
+      "channels": [
+        {
+          "name": "🥥┃holder-chat",
+          "type": "text",
+          "topic": "Private hangout space for verified Trench Chimps holders."
+        },
+        {
+          "name": "💎┃alpha-lounge",
+          "type": "text",
+          "topic": "Alpha calls, partner whitelist deals, and market insights."
+        },
+        {
+          "name": "💡┃feedback-ideas",
+          "type": "text",
+          "topic": "Direct line to NXT Wave team for feedback and ideas."
+        }
+      ]
+    },
+    {
+      "name": "🛡️ COMMAND CENTER",
+      "permissions": {
+        "@everyone": {
+          "VIEW_CHANNEL": false
+        },
+        "Chimp Commander (Mod)": {
+          "VIEW_CHANNEL": true,
+          "SEND_MESSAGES": true
+        },
+        "NXT Wave (Founder)": {
+          "VIEW_CHANNEL": true,
+          "SEND_MESSAGES": true
+        }
+      },
+      "channels": [
+        {
+          "name": "🚨┃mod-chat",
+          "type": "text",
+          "topic": "Staff room for moderators and founders."
+        },
+        {
+          "name": "🪵┃bot-logs",
+          "type": "text",
+          "topic": "Automated logs for moderator actions and audit entries."
+        }
+      ]
+    }
+  ]
+}
